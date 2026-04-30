@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white min-h-screen flex items-center justify-center">
+
+  <div class="bg-zinc-800/80 backdrop-blur p-6 rounded-2xl shadow-lg w-full max-w-2xl space-y-6 border border-zinc-700">
+
+    <div class="w-12 h-12 bg-red-500 rounded-md overflow-hidden">
+      <img class="w-full h-full object-cover " src="/images/uploads/<%= user.profilepic%>" alt="">
+    </div>
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+      <h2 class="text-lg font-semibold">
+        Hey <span class="text-indigo-400">Hello <%= user.name %></span>
+      </h2>
+
+      <!-- simple logout link (no extra form) -->
+      <a href="/logout"
+        class="text-sm bg-zinc-700 hover:bg-zinc-600 px-3 py-1 rounded-lg border border-zinc-600">
+        Logout
+      </a>
+    </div>
+
+    <!-- ✅ ONLY ONE FORM (Create Post) -->
+    <form action="/post" method="POST" class="space-y-3">
+      <textarea 
+        name="content"
+        placeholder="What's on your mind?"
+        rows="3"
+        required
+        class="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none placeholder-zinc-500"
+      ></textarea>
+
+      <button 
+        type="submit"
+        class="w-full bg-indigo-500/90 hover:bg-indigo-500 transition p-2 rounded-xl font-medium shadow-md shadow-indigo-500/10"
+      >
+        Post
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="h-px bg-zinc-700"></div>
+
+    <!-- Your Posts -->
+    <div>
+      <h3 class="text-sm text-zinc-400 mb-3">Your Posts</h3>
+
+      <div class="flex gap-4 overflow-x-auto pb-2">
+
+        <!-- ✅ Correct EJS Loop -->
+        <% user.posts.reverse().forEach(post => { %>
+
+          <div class="min-w-[260px] bg-zinc-900 border border-zinc-700 rounded-xl p-4 space-y-3 shadow-sm">
+
+            <!-- Username -->
+            <p class="text-sm text-indigo-400">
+              @<%= user.username %>
+            </p>
+
+            <!-- Content -->
+            <p class="text-sm text-zinc-200">
+              <%= post.content %>
+            </p>
+
+            <!-- Actions -->
+            <div class="flex justify-between items-center text-xs text-zinc-400">
+
+              <div class="flex justify-between">
+                <p class="mr-2">
+                <!-- ❤️ 4 -->
+                <%= post.likes.length %>
+                </p>
+                <a href="/like/<%= post._id %>" 
+                  class="hover:text-indigo-400 transition">
+                  <!-- Likes -->
+                  <%= post.likes.indexOf(user._id)===-1? "Like":"Unlike" %>
+                </a>
+
+              </div>
+
+              
+
+              <a href="/edit/<%= post._id %>" 
+                class="hover:text-indigo-400 transition">
+              ✏️ Edit
+              </a>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

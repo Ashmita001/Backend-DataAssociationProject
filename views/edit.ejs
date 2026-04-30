@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white min-h-screen flex items-center justify-center">
+
+  <div class="bg-zinc-800/80 backdrop-blur p-6 rounded-2xl shadow-lg w-full max-w-2xl space-y-6 border border-zinc-700">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+      <h2 class="text-lg font-semibold">
+        Edit your post 
+      </h2>
+
+      <!-- simple logout link (no extra form) -->
+      <a href="/logout"
+        class="text-sm bg-zinc-700 hover:bg-zinc-600 px-3 py-1 rounded-lg border border-zinc-600">
+        Logout
+      </a>
+    </div>
+
+    <!-- ✅ ONLY ONE FORM (Create Post) -->
+    <form action="/update/<%= post._id%>" method="POST" class="space-y-3">
+      <textarea 
+        name="content"
+        rows="3"
+        required
+        class="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none placeholder-zinc-500"
+      ><%= post.content%></textarea>
+
+      <button 
+        type="submit"
+        class="w-full bg-indigo-500/90 hover:bg-indigo-500 transition p-2 rounded-xl font-medium shadow-md shadow-indigo-500/10"
+      >
+        Update Post
+      </button>
+    </form>   
+
+  </div>
+
+</body>
+</html>
